@@ -71,9 +71,11 @@ For the gym domain, SQL checks write to `dq_results` (unmapped exercises, weight
 - A Databricks Job runs one task per domain (`run_pipeline` for gym, `run_study` for study). The tasks are independent, so a failure in one does not stop the other.
 - GitHub Actions runs the parser unit tests (`pytest`) on every push.
 
-## Dashboard (gym)
+## Dashboard (Gym & Study)
 
-![Dashboard](docs/dashboard.png)
+![Personal Lakehouse dashboard (Gym & Study)](docs/dashboard.png)
+
+The published dashboard in this workspace is **Personal Lakehouse - Gym & Study** (dashboard ID `01f1eb2ce4541651a9c2d1eb77605dec`). Its source is `dashboards/personal_lakehouse.lvdash.json`.
 
 ## Repository layout
 
