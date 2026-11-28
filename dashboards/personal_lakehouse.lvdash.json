@@ -6,37 +6,57 @@
       "query": "SELECT week_start, exercise, total_volume_kg, best_est_1rm, sets FROM workspace.gym.gold_weekly_progress"
     },
     {
+      "displayName": "Planned vs actual",
+      "name": "c9d0e1f2",
+      "query": "SELECT week_start, muscle_group, actual_sets, planned_sets_per_cycle, completion_pct FROM workspace.gym.gold_planned_vs_actual"
+    },
+    {
+      "displayName": "Planned sets",
+      "name": "b2c3d4e5",
+      "query": "SELECT muscle_group, planned_sets_per_cycle FROM workspace.gym.gold_planned_sets"
+    },
+    {
+      "displayName": "Data quality",
+      "name": "d3e4f5a6",
+      "query": "SELECT checked_at, check_name, violations, status FROM workspace.gym.dq_results"
+    },
+    {
       "displayName": "Weekly study hours",
       "name": "e5f6a7b8",
       "query": "SELECT week_start, topic, hours, sessions FROM workspace.study.gold_weekly_hours"
     },
     {
-      "displayName": "Planned vs actual sets",
-      "name": "c9d0e1f2",
-      "query": "SELECT week_start, muscle_group, actual_sets, planned_sets_per_cycle, completion_pct FROM workspace.gym.gold_planned_vs_actual"
-    },
-    {
       "displayName": "Courses",
       "name": "b1c2d3e4",
-      "query": "SELECT course_order, course, start_date, end_date, planned_hours, hours_done, progress_pct, status FROM workspace.study.gold_courses"
+      "query": "SELECT course_order, course, planned_hours, hours_done, progress_pct, status FROM workspace.study.gold_courses"
     }
   ],
   "pages": [
     {
       "displayName": "Overview",
-      "name": "1234abcd",
+      "name": "1100aabb",
       "layout": [
         {
-          "position": { "height": 1, "width": 6, "x": 0, "y": 0 },
+          "position": {
+            "height": 1,
+            "width": 6,
+            "x": 0,
+            "y": 0
+          },
           "widget": {
-            "name": "8a1b2c3d",
-            "textbox_spec": "# Personal Lakehouse - Gym & Study\n\nData refreshes whenever the `personal-lakehouse` job writes the gold tables."
+            "name": "aa110001",
+            "textbox_spec": "# Personal Data Lakehouse\n**Gym + Study** — KPIs refresh whenever the `personal-lakehouse` job writes the gold tables. Use the tabs above for detail."
           }
         },
         {
-          "position": { "height": 2, "width": 2, "x": 0, "y": 1 },
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 0,
+            "y": 1
+          },
           "widget": {
-            "name": "7b2c3d4e",
+            "name": "aa110002",
             "queries": [
               {
                 "name": "main_query",
@@ -44,25 +64,79 @@
                   "datasetName": "a1b2c3d4",
                   "disaggregated": false,
                   "fields": [
-                    { "expression": "SUM(`total_volume_kg`)", "name": "total_volume_kg" }
+                    {
+                      "expression": "SUM(`total_volume_kg`)",
+                      "name": "total_volume_kg"
+                    }
                   ]
                 }
               }
             ],
             "spec": {
               "encodings": {
-                "value": { "displayName": "Total volume (kg)", "fieldName": "total_volume_kg" }
+                "value": {
+                  "displayName": "Training volume (kg)",
+                  "fieldName": "total_volume_kg"
+                }
               },
-              "frame": { "showTitle": true, "title": "Total training volume" },
+              "frame": {
+                "showTitle": true,
+                "title": "Training volume (kg)"
+              },
               "version": 2,
               "widgetType": "counter"
             }
           }
         },
         {
-          "position": { "height": 2, "width": 2, "x": 2, "y": 1 },
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 2,
+            "y": 1
+          },
           "widget": {
-            "name": "6c3d4e5f",
+            "name": "aa110003",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a1b2c3d4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "SUM(`sets`)",
+                      "name": "sets"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Total sets",
+                  "fieldName": "sets"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Total sets"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 4,
+            "y": 1
+          },
+          "widget": {
+            "name": "aa110004",
             "queries": [
               {
                 "name": "main_query",
@@ -70,25 +144,39 @@
                   "datasetName": "e5f6a7b8",
                   "disaggregated": false,
                   "fields": [
-                    { "expression": "SUM(`hours`)", "name": "hours" }
+                    {
+                      "expression": "SUM(`hours`)",
+                      "name": "hours"
+                    }
                   ]
                 }
               }
             ],
             "spec": {
               "encodings": {
-                "value": { "displayName": "Study hours", "fieldName": "hours" }
+                "value": {
+                  "displayName": "Study hours",
+                  "fieldName": "hours"
+                }
               },
-              "frame": { "showTitle": true, "title": "Total study hours" },
+              "frame": {
+                "showTitle": true,
+                "title": "Study hours"
+              },
               "version": 2,
               "widgetType": "counter"
             }
           }
         },
         {
-          "position": { "height": 2, "width": 2, "x": 4, "y": 1 },
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 0,
+            "y": 3
+          },
           "widget": {
-            "name": "5d4e5f60",
+            "name": "aa110005",
             "queries": [
               {
                 "name": "main_query",
@@ -96,25 +184,119 @@
                   "datasetName": "b1c2d3e4",
                   "disaggregated": false,
                   "fields": [
-                    { "expression": "COUNT(`*`)", "name": "courses" }
+                    {
+                      "expression": "COUNT_IF(`status` = 'completed')",
+                      "name": "completed"
+                    }
                   ]
                 }
               }
             ],
             "spec": {
               "encodings": {
-                "value": { "displayName": "Courses", "fieldName": "courses" }
+                "value": {
+                  "displayName": "Courses completed",
+                  "fieldName": "completed"
+                }
               },
-              "frame": { "showTitle": true, "title": "Tracked courses" },
+              "frame": {
+                "showTitle": true,
+                "title": "Courses completed"
+              },
               "version": 2,
               "widgetType": "counter"
             }
           }
         },
         {
-          "position": { "height": 5, "width": 3, "x": 0, "y": 3 },
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 2,
+            "y": 3
+          },
           "widget": {
-            "name": "4e5f6071",
+            "name": "aa110006",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d3e4f5a6",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "SUM(`violations`)",
+                      "name": "violations"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "DQ violations",
+                  "fieldName": "violations"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "DQ violations"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 4,
+            "y": 3
+          },
+          "widget": {
+            "name": "aa110007",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b1c2d3e4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "AVG(`progress_pct`)",
+                      "name": "progress_pct"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Avg course progress %",
+                  "fieldName": "progress_pct"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Avg course progress %"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 5,
+            "width": 3,
+            "x": 0,
+            "y": 5
+          },
+          "widget": {
+            "name": "aa110008",
             "queries": [
               {
                 "name": "main_query",
@@ -122,8 +304,14 @@
                   "datasetName": "a1b2c3d4",
                   "disaggregated": false,
                   "fields": [
-                    { "expression": "`week_start`", "name": "week_start" },
-                    { "expression": "SUM(`total_volume_kg`)", "name": "total_volume_kg" }
+                    {
+                      "expression": "`week_start`",
+                      "name": "week_start"
+                    },
+                    {
+                      "expression": "SUM(`total_volume_kg`)",
+                      "name": "volume_kg"
+                    }
                   ]
                 }
               }
@@ -131,28 +319,54 @@
             "spec": {
               "encodings": {
                 "x": {
-                  "axis": { "title": "Week" },
-                  "displayName": "Week",
+                  "axis": {
+                    "title": "week_start"
+                  },
+                  "displayName": "week_start",
                   "fieldName": "week_start",
-                  "scale": { "type": "temporal" }
+                  "scale": {
+                    "type": "temporal"
+                  }
                 },
                 "y": {
-                  "axis": { "title": "Volume (kg)" },
-                  "displayName": "Volume (kg)",
-                  "fieldName": "total_volume_kg",
-                  "scale": { "type": "quantitative" }
+                  "axis": {
+                    "title": "volume_kg"
+                  },
+                  "displayName": "volume_kg",
+                  "fieldName": "volume_kg",
+                  "scale": {
+                    "type": "quantitative"
+                  }
                 }
               },
-              "frame": { "showTitle": true, "title": "Weekly training volume" },
+              "frame": {
+                "showTitle": true,
+                "title": "Weekly training volume"
+              },
+              "mark": {
+                "colors": [
+                  "#FF3621",
+                  "#FFAB00",
+                  "#077A9D",
+                  "#00A972",
+                  "#8BCAE7",
+                  "#AB4057"
+                ]
+              },
               "version": 3,
               "widgetType": "bar"
             }
           }
         },
         {
-          "position": { "height": 5, "width": 3, "x": 3, "y": 3 },
+          "position": {
+            "height": 5,
+            "width": 3,
+            "x": 3,
+            "y": 5
+          },
           "widget": {
-            "name": "3f607182",
+            "name": "aa110009",
             "queries": [
               {
                 "name": "main_query",
@@ -160,8 +374,14 @@
                   "datasetName": "e5f6a7b8",
                   "disaggregated": false,
                   "fields": [
-                    { "expression": "`week_start`", "name": "week_start" },
-                    { "expression": "SUM(`hours`)", "name": "hours" }
+                    {
+                      "expression": "`week_start`",
+                      "name": "week_start"
+                    },
+                    {
+                      "expression": "SUM(`hours`)",
+                      "name": "hours"
+                    }
                   ]
                 }
               }
@@ -169,28 +389,54 @@
             "spec": {
               "encodings": {
                 "x": {
-                  "axis": { "title": "Week" },
-                  "displayName": "Week",
+                  "axis": {
+                    "title": "week_start"
+                  },
+                  "displayName": "week_start",
                   "fieldName": "week_start",
-                  "scale": { "type": "temporal" }
+                  "scale": {
+                    "type": "temporal"
+                  }
                 },
                 "y": {
-                  "axis": { "title": "Hours" },
-                  "displayName": "Hours",
+                  "axis": {
+                    "title": "hours"
+                  },
+                  "displayName": "hours",
                   "fieldName": "hours",
-                  "scale": { "type": "quantitative" }
+                  "scale": {
+                    "type": "quantitative"
+                  }
                 }
               },
-              "frame": { "showTitle": true, "title": "Weekly study hours" },
+              "frame": {
+                "showTitle": true,
+                "title": "Weekly study hours"
+              },
+              "mark": {
+                "colors": [
+                  "#FF3621",
+                  "#FFAB00",
+                  "#077A9D",
+                  "#00A972",
+                  "#8BCAE7",
+                  "#AB4057"
+                ]
+              },
               "version": 3,
               "widgetType": "bar"
             }
           }
         },
         {
-          "position": { "height": 5, "width": 3, "x": 0, "y": 8 },
+          "position": {
+            "height": 5,
+            "width": 6,
+            "x": 0,
+            "y": 10
+          },
           "widget": {
-            "name": "60718293",
+            "name": "aa110010",
             "queries": [
               {
                 "name": "main_query",
@@ -198,8 +444,14 @@
                   "datasetName": "c9d0e1f2",
                   "disaggregated": false,
                   "fields": [
-                    { "expression": "`muscle_group`", "name": "muscle_group" },
-                    { "expression": "SUM(`actual_sets`)", "name": "actual_sets" }
+                    {
+                      "expression": "`muscle_group`",
+                      "name": "muscle_group"
+                    },
+                    {
+                      "expression": "AVG(`completion_pct`)",
+                      "name": "completion_pct"
+                    }
                   ]
                 }
               }
@@ -207,21 +459,1430 @@
             "spec": {
               "encodings": {
                 "x": {
-                  "axis": { "title": "Muscle group" },
-                  "displayName": "Muscle group",
+                  "axis": {
+                    "title": "muscle_group"
+                  },
+                  "displayName": "muscle_group",
                   "fieldName": "muscle_group",
-                  "scale": { "type": "categorical" }
+                  "scale": {
+                    "type": "categorical"
+                  }
                 },
                 "y": {
-                  "axis": { "title": "Sets" },
-                  "displayName": "Sets",
-                  "fieldName": "actual_sets",
-                  "scale": { "type": "quantitative" }
+                  "axis": {
+                    "title": "completion_pct"
+                  },
+                  "displayName": "completion_pct",
+                  "fieldName": "completion_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  }
                 }
               },
-              "frame": { "showTitle": true, "title": "Actual sets by muscle group" },
+              "frame": {
+                "showTitle": true,
+                "title": "Planned vs actual completion % by muscle group"
+              },
+              "mark": {
+                "colors": [
+                  "#FF3621",
+                  "#FFAB00",
+                  "#077A9D",
+                  "#00A972",
+                  "#8BCAE7",
+                  "#AB4057"
+                ]
+              },
               "version": 3,
               "widgetType": "bar"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 6,
+            "x": 0,
+            "y": 15
+          },
+          "widget": {
+            "name": "aa110011",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b1c2d3e4",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "expression": "`course`",
+                      "name": "course"
+                    },
+                    {
+                      "expression": "`planned_hours`",
+                      "name": "planned_hours"
+                    },
+                    {
+                      "expression": "`hours_done`",
+                      "name": "hours_done"
+                    },
+                    {
+                      "expression": "`progress_pct`",
+                      "name": "progress_pct"
+                    },
+                    {
+                      "expression": "`status`",
+                      "name": "status"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "allowHTMLByDefault": false,
+              "condensed": true,
+              "encodings": {
+                "columns": [
+                  {
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "string",
+                    "displayName": "Course",
+                    "fieldName": "course",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100000,
+                    "preserveWhitespace": false,
+                    "title": "Course",
+                    "type": "string",
+                    "useMonospaceFont": false,
+                    "visible": true
+                  },
+                  {
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "number",
+                    "displayName": "Planned h",
+                    "fieldName": "planned_hours",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100001,
+                    "preserveWhitespace": false,
+                    "title": "Planned h",
+                    "type": "float",
+                    "useMonospaceFont": false,
+                    "visible": true,
+                    "numberFormat": "0.0"
+                  },
+                  {
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "number",
+                    "displayName": "Done h",
+                    "fieldName": "hours_done",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100002,
+                    "preserveWhitespace": false,
+                    "title": "Done h",
+                    "type": "float",
+                    "useMonospaceFont": false,
+                    "visible": true,
+                    "numberFormat": "0.0"
+                  },
+                  {
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "number",
+                    "displayName": "Progress %",
+                    "fieldName": "progress_pct",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100003,
+                    "preserveWhitespace": false,
+                    "title": "Progress %",
+                    "type": "float",
+                    "useMonospaceFont": false,
+                    "visible": true,
+                    "numberFormat": "0.0",
+                    "cellFormat": {
+                      "default": {
+                        "foregroundColor": "#1FA873"
+                      },
+                      "rules": [
+                        {
+                          "if": {
+                            "column": "progress_pct",
+                            "fn": "<",
+                            "literal": "50"
+                          },
+                          "value": {
+                            "foregroundColor": "#9C2638"
+                          }
+                        },
+                        {
+                          "if": {
+                            "column": "progress_pct",
+                            "fn": "<",
+                            "literal": "100"
+                          },
+                          "value": {
+                            "foregroundColor": "#FFD465"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "string",
+                    "displayName": "Status",
+                    "fieldName": "status",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100004,
+                    "preserveWhitespace": false,
+                    "title": "Status",
+                    "type": "string",
+                    "useMonospaceFont": false,
+                    "visible": true
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Course progress"
+              },
+              "invisibleColumns": [],
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "version": 1,
+              "widgetType": "table",
+              "withRowNumber": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "displayName": "Gym",
+      "name": "2200bbcc",
+      "layout": [
+        {
+          "position": {
+            "height": 1,
+            "width": 6,
+            "x": 0,
+            "y": 0
+          },
+          "widget": {
+            "name": "bb220001",
+            "textbox_spec": "# Gym\nVolume, estimated 1RM, and planned vs actual sets by muscle group."
+          }
+        },
+        {
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 0,
+            "y": 1
+          },
+          "widget": {
+            "name": "bb220002",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a1b2c3d4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "SUM(`total_volume_kg`)",
+                      "name": "total_volume_kg"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Total volume (kg)",
+                  "fieldName": "total_volume_kg"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Total volume (kg)"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 2,
+            "y": 1
+          },
+          "widget": {
+            "name": "bb220003",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a1b2c3d4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "MAX(`best_est_1rm`)",
+                      "name": "best_est_1rm"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Best est. 1RM (kg)",
+                  "fieldName": "best_est_1rm"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Best est. 1RM (kg)"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 4,
+            "y": 1
+          },
+          "widget": {
+            "name": "bb220004",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a1b2c3d4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "SUM(`sets`)",
+                      "name": "sets"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Sets logged",
+                  "fieldName": "sets"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Sets logged"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 0,
+            "y": 3
+          },
+          "widget": {
+            "name": "bb220005",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a1b2c3d4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "COUNT(DISTINCT `exercise`)",
+                      "name": "exercises"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Exercises",
+                  "fieldName": "exercises"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Exercises"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 6,
+            "x": 0,
+            "y": 5
+          },
+          "widget": {
+            "name": "bb220006",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a1b2c3d4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`exercise`",
+                      "name": "exercise"
+                    },
+                    {
+                      "expression": "SUM(`total_volume_kg`)",
+                      "name": "volume_kg"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "x": {
+                  "axis": {
+                    "title": "exercise"
+                  },
+                  "displayName": "exercise",
+                  "fieldName": "exercise",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "title": "volume_kg"
+                  },
+                  "displayName": "volume_kg",
+                  "fieldName": "volume_kg",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Volume by exercise"
+              },
+              "mark": {
+                "colors": [
+                  "#FF3621",
+                  "#FFAB00",
+                  "#077A9D",
+                  "#00A972",
+                  "#8BCAE7",
+                  "#AB4057"
+                ]
+              },
+              "version": 3,
+              "widgetType": "bar"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 3,
+            "x": 0,
+            "y": 11
+          },
+          "widget": {
+            "name": "bb220007",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a1b2c3d4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "SUM(`total_volume_kg`)",
+                      "name": "volume_kg"
+                    },
+                    {
+                      "expression": "MAX(`best_est_1rm`)",
+                      "name": "best_1rm"
+                    },
+                    {
+                      "expression": "`exercise`",
+                      "name": "exercise"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "x": {
+                  "axis": {
+                    "title": "volume_kg"
+                  },
+                  "displayName": "volume_kg",
+                  "fieldName": "volume_kg",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "title": "best_1rm"
+                  },
+                  "displayName": "best_1rm",
+                  "fieldName": "best_1rm",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "displayName": "exercise",
+                  "fieldName": "exercise",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Volume vs best 1RM"
+              },
+              "mark": {
+                "colors": [
+                  "#FF3621",
+                  "#FFAB00",
+                  "#077A9D",
+                  "#00A972",
+                  "#8BCAE7",
+                  "#AB4057"
+                ]
+              },
+              "version": 3,
+              "widgetType": "scatter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 3,
+            "x": 3,
+            "y": 11
+          },
+          "widget": {
+            "name": "bb220008",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a1b2c3d4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`week_start`",
+                      "name": "week_start"
+                    },
+                    {
+                      "expression": "SUM(`sets`)",
+                      "name": "sets"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "x": {
+                  "axis": {
+                    "title": "week_start"
+                  },
+                  "displayName": "week_start",
+                  "fieldName": "week_start",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "title": "sets"
+                  },
+                  "displayName": "sets",
+                  "fieldName": "sets",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Weekly sets"
+              },
+              "mark": {
+                "colors": [
+                  "#FF3621",
+                  "#FFAB00",
+                  "#077A9D",
+                  "#00A972",
+                  "#8BCAE7",
+                  "#AB4057"
+                ]
+              },
+              "version": 3,
+              "widgetType": "bar"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 3,
+            "x": 0,
+            "y": 17
+          },
+          "widget": {
+            "name": "bb220009",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c9d0e1f2",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`muscle_group`",
+                      "name": "muscle_group"
+                    },
+                    {
+                      "expression": "SUM(`actual_sets`)",
+                      "name": "actual_sets"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "x": {
+                  "axis": {
+                    "title": "muscle_group"
+                  },
+                  "displayName": "muscle_group",
+                  "fieldName": "muscle_group",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "title": "actual_sets"
+                  },
+                  "displayName": "actual_sets",
+                  "fieldName": "actual_sets",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Actual sets by muscle group"
+              },
+              "mark": {
+                "colors": [
+                  "#FF3621",
+                  "#FFAB00",
+                  "#077A9D",
+                  "#00A972",
+                  "#8BCAE7",
+                  "#AB4057"
+                ]
+              },
+              "version": 3,
+              "widgetType": "bar"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 3,
+            "x": 3,
+            "y": 17
+          },
+          "widget": {
+            "name": "bb220010",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b2c3d4e5",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`muscle_group`",
+                      "name": "muscle_group"
+                    },
+                    {
+                      "expression": "SUM(`planned_sets_per_cycle`)",
+                      "name": "planned_sets"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "x": {
+                  "axis": {
+                    "title": "muscle_group"
+                  },
+                  "displayName": "muscle_group",
+                  "fieldName": "muscle_group",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "title": "planned_sets"
+                  },
+                  "displayName": "planned_sets",
+                  "fieldName": "planned_sets",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Planned sets per cycle"
+              },
+              "mark": {
+                "colors": [
+                  "#FF3621",
+                  "#FFAB00",
+                  "#077A9D",
+                  "#00A972",
+                  "#8BCAE7",
+                  "#AB4057"
+                ]
+              },
+              "version": 3,
+              "widgetType": "bar"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "displayName": "Study",
+      "name": "3300ccdd",
+      "layout": [
+        {
+          "position": {
+            "height": 1,
+            "width": 6,
+            "x": 0,
+            "y": 0
+          },
+          "widget": {
+            "name": "cc330001",
+            "textbox_spec": "# Study\nWeekly hours, topic mix, and course progress against the plan."
+          }
+        },
+        {
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 0,
+            "y": 1
+          },
+          "widget": {
+            "name": "cc330002",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e5f6a7b8",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "SUM(`hours`)",
+                      "name": "hours"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Total hours",
+                  "fieldName": "hours"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Total hours"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 2,
+            "y": 1
+          },
+          "widget": {
+            "name": "cc330003",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e5f6a7b8",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "SUM(`sessions`)",
+                      "name": "sessions"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Sessions",
+                  "fieldName": "sessions"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Sessions"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 4,
+            "y": 1
+          },
+          "widget": {
+            "name": "cc330004",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b1c2d3e4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "COUNT_IF(`status` = 'completed')",
+                      "name": "completed"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Courses completed",
+                  "fieldName": "completed"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Courses completed"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 2,
+            "width": 2,
+            "x": 0,
+            "y": 3
+          },
+          "widget": {
+            "name": "cc330005",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b1c2d3e4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "AVG(`progress_pct`)",
+                      "name": "progress_pct"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Avg progress %",
+                  "fieldName": "progress_pct"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Avg progress %"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 4,
+            "x": 2,
+            "y": 3
+          },
+          "widget": {
+            "name": "cc330006",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e5f6a7b8",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`week_start`",
+                      "name": "week_start"
+                    },
+                    {
+                      "expression": "SUM(`hours`)",
+                      "name": "hours"
+                    },
+                    {
+                      "expression": "`topic`",
+                      "name": "topic"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "x": {
+                  "axis": {
+                    "title": "week_start"
+                  },
+                  "displayName": "week_start",
+                  "fieldName": "week_start",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "title": "hours"
+                  },
+                  "displayName": "hours",
+                  "fieldName": "hours",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "displayName": "topic",
+                  "fieldName": "topic",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Weekly hours by topic"
+              },
+              "mark": {
+                "colors": [
+                  "#FF3621",
+                  "#FFAB00",
+                  "#077A9D",
+                  "#00A972",
+                  "#8BCAE7",
+                  "#AB4057"
+                ]
+              },
+              "version": 3,
+              "widgetType": "bar"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 3,
+            "x": 0,
+            "y": 9
+          },
+          "widget": {
+            "name": "cc330007",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e5f6a7b8",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`topic`",
+                      "name": "topic"
+                    },
+                    {
+                      "expression": "SUM(`hours`)",
+                      "name": "hours"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "x": {
+                  "axis": {
+                    "title": "topic"
+                  },
+                  "displayName": "topic",
+                  "fieldName": "topic",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "title": "hours"
+                  },
+                  "displayName": "hours",
+                  "fieldName": "hours",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Hours by topic"
+              },
+              "mark": {
+                "colors": [
+                  "#FF3621",
+                  "#FFAB00",
+                  "#077A9D",
+                  "#00A972",
+                  "#8BCAE7",
+                  "#AB4057"
+                ]
+              },
+              "version": 3,
+              "widgetType": "bar"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 3,
+            "x": 3,
+            "y": 9
+          },
+          "widget": {
+            "name": "cc330008",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e5f6a7b8",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`week_start`",
+                      "name": "week_start"
+                    },
+                    {
+                      "expression": "SUM(`sessions`)",
+                      "name": "sessions"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "x": {
+                  "axis": {
+                    "title": "week_start"
+                  },
+                  "displayName": "week_start",
+                  "fieldName": "week_start",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "title": "sessions"
+                  },
+                  "displayName": "sessions",
+                  "fieldName": "sessions",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Sessions per week"
+              },
+              "mark": {
+                "colors": [
+                  "#FF3621",
+                  "#FFAB00",
+                  "#077A9D",
+                  "#00A972",
+                  "#8BCAE7",
+                  "#AB4057"
+                ]
+              },
+              "version": 3,
+              "widgetType": "bar"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 6,
+            "x": 0,
+            "y": 15
+          },
+          "widget": {
+            "name": "cc330009",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b1c2d3e4",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "expression": "`course`",
+                      "name": "course"
+                    },
+                    {
+                      "expression": "`planned_hours`",
+                      "name": "planned_hours"
+                    },
+                    {
+                      "expression": "`hours_done`",
+                      "name": "hours_done"
+                    },
+                    {
+                      "expression": "`progress_pct`",
+                      "name": "progress_pct"
+                    },
+                    {
+                      "expression": "`status`",
+                      "name": "status"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "allowHTMLByDefault": false,
+              "condensed": true,
+              "encodings": {
+                "columns": [
+                  {
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "string",
+                    "displayName": "Course",
+                    "fieldName": "course",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100000,
+                    "preserveWhitespace": false,
+                    "title": "Course",
+                    "type": "string",
+                    "useMonospaceFont": false,
+                    "visible": true
+                  },
+                  {
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "number",
+                    "displayName": "Planned h",
+                    "fieldName": "planned_hours",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100001,
+                    "preserveWhitespace": false,
+                    "title": "Planned h",
+                    "type": "float",
+                    "useMonospaceFont": false,
+                    "visible": true,
+                    "numberFormat": "0.0"
+                  },
+                  {
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "number",
+                    "displayName": "Done h",
+                    "fieldName": "hours_done",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100002,
+                    "preserveWhitespace": false,
+                    "title": "Done h",
+                    "type": "float",
+                    "useMonospaceFont": false,
+                    "visible": true,
+                    "numberFormat": "0.0"
+                  },
+                  {
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "number",
+                    "displayName": "Progress %",
+                    "fieldName": "progress_pct",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100003,
+                    "preserveWhitespace": false,
+                    "title": "Progress %",
+                    "type": "float",
+                    "useMonospaceFont": false,
+                    "visible": true,
+                    "numberFormat": "0.0",
+                    "cellFormat": {
+                      "default": {
+                        "foregroundColor": "#1FA873"
+                      },
+                      "rules": [
+                        {
+                          "if": {
+                            "column": "progress_pct",
+                            "fn": "<",
+                            "literal": "50"
+                          },
+                          "value": {
+                            "foregroundColor": "#9C2638"
+                          }
+                        },
+                        {
+                          "if": {
+                            "column": "progress_pct",
+                            "fn": "<",
+                            "literal": "100"
+                          },
+                          "value": {
+                            "foregroundColor": "#FFD465"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "string",
+                    "displayName": "Status",
+                    "fieldName": "status",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100004,
+                    "preserveWhitespace": false,
+                    "title": "Status",
+                    "type": "string",
+                    "useMonospaceFont": false,
+                    "visible": true
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Course progress"
+              },
+              "invisibleColumns": [],
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "version": 1,
+              "widgetType": "table",
+              "withRowNumber": false
             }
           }
         }

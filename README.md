@@ -101,7 +101,7 @@ python -m pytest -q
 
 ### Deploy the bundle (Job + dashboard)
 
-`databricks.yml` defines one Job with two independent serverless notebook tasks (`run_pipeline`, `run_study`) and an AI/BI dashboard whose source is `dashboards/personal_lakehouse.lvdash.json`.
+`databricks.yml` defines one Job with two independent serverless notebook tasks (`run_pipeline`, `run_study`) and an AI/BI dashboard whose source is `dashboards/personal_lakehouse.lvdash.json`. The dashboard has three pages — **Overview** (cross-domain KPIs, trends, data-quality violations, course progress table), **Gym** (volume, est. 1RM, planned vs actual by muscle group), and **Study** (weekly hours, topic mix, course progress) — reading only from the gold tables and `dq_results`.
 
 ```bash
 # Install the CLI (Windows): choco install databricks-cli
