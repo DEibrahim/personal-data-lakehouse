@@ -1,6 +1,10 @@
 # Databricks notebook source
 CATALOG = "workspace"
 
+# Create the UC schema and volume before any write to /Volumes/.
+spark.sql(f"CREATE SCHEMA IF NOT EXISTS {CATALOG}.gym")
+spark.sql(f"CREATE VOLUME IF NOT EXISTS {CATALOG}.gym.raw")
+
 notes = """
 2026-10-21 Anterior A
 Machine Chest Press 40 kg 8 set 1
@@ -50,8 +54,6 @@ for b in bad:
 from pyspark.sql import functions as F
 
 CATALOG = "workspace"
-spark.sql(f"CREATE SCHEMA IF NOT EXISTS {CATALOG}.gym")
-spark.sql(f"CREATE VOLUME IF NOT EXISTS {CATALOG}.gym.raw")
 path = f"/Volumes/{CATALOG}/gym/raw/workouts.csv"
 
 # ---------- Bronze ----------

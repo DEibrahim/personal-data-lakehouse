@@ -1,0 +1,50 @@
+# Declarative Automation Bundle for the Personal Data Lakehouse.
+# Docs: https://docs.databricks.com/aws/en/dev-tools/bundles/settings
+bundle:
+  name: personal-data-lakehouse
+  # `tasks` requires CLI >= 0.237.0:
+  # https://docs.databricks.com/aws/en/dev-tools/bundles/resources#job
+  databricks_cli_version: ">= 0.237.0"
+
+variables:
+  warehouse_id:
+    description: "SQL warehouse ID used by the dashboard. Pass with --var warehouse_id=<id>."
+
+# With "Support Dashboards in Git folder" enabled, keep the dashboard source
+# JSON out of the workspace file sync so it is not deployed twice:
+# https://docs.databricks.com/aws/en/dev-tools/bundles/resources#dashboards
+sync:
+  exclude:
+    - dashboards/*.lvdash.json
+
+resources:
+  jobs:
+    personal_lakehouse:
+      name: personal-lakehouse
+      description: "Two independent domain tasks: gym medallion and study lakehouse."
+      # Notebook tasks omit `clusters`, so they run on serverless compute:
+      # https://docs.databricks.com/aws/en/dev-tools/bundles/examples#job-that-uses-serverless-compute
+      # No `depends_on` between the tasks: a failure in one does not stop the other.
+      tasks:
+        - task_key: run_pipeline
+          notebook_task:
+            notebook_path: ./notebooks/gym_medallion.py
+        - task_key: run_study
+          notebook_task:
+            notebook_path: ./notebooks/study_lakehouse.ipynb
+      # Optional daily refresh for the dashboard; enable in the Jobs UI when ready.
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: UTC
+        pause_status: PAUSED
+
+  dashboards:
+    personal_lakehouse_dashboard:
+      display_name: "Personal Lakehouse - Gym & Study"
+      file_path: ./dashboards/personal_lakehouse.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+
+targets:
+  dev:
+    default: true
+    mode: development

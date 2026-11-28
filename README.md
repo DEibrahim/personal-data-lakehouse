@@ -99,6 +99,31 @@ python -m pytest -q
 1. Add this repo as a Git folder in the workspace.
 2. Open a notebook from `notebooks/` and run the cells in order, or run both as tasks of one Job.
 
+### Deploy the bundle (Job + dashboard)
+
+`databricks.yml` defines one Job with two independent serverless notebook tasks (`run_pipeline`, `run_study`) and an AI/BI dashboard whose source is `dashboards/personal_lakehouse.lvdash.json`.
+
+```bash
+# Install the CLI (Windows): choco install databricks-cli
+databricks auth login --host https://<workspace-url>
+databricks bundle validate --var warehouse_id=<sql-warehouse-id>
+databricks bundle deploy --var warehouse_id=<sql-warehouse-id>
+databricks bundle run personal_lakehouse
+```
+
+The dashboard queries `workspace.gym.*` and `workspace.study.*` gold tables, so its numbers refresh the next time someone opens it after the Job runs. The Job has a daily 06:00 UTC schedule that is **paused by default** — unpause it in the Jobs UI if you want automatic refreshes. If your workspace has no serverless compute, replace the serverless notebook tasks in `databricks.yml` with `existing_cluster_id: <cluster-id>`.
+
+If you don't have a SQL warehouse yet, create one in the workspace UI first. Do not put tokens or warehouse credentials in the repo; use the CLI profile / OAuth.
+
+### Keep dashboard edits in sync
+
+The dashboard is versioned as `dashboards/personal_lakehouse.lvdash.json`. Choose one source of truth:
+
+- **Edit JSON locally** (recommended for version control): change the file, then `databricks bundle deploy --var warehouse_id=<id> --force`.
+- **Edit in the Databricks UI**: pull the changes back into the JSON with `databricks bundle generate dashboard --resource personal_lakehouse_dashboard --force --watch`, then commit the file. Without this step, UI edits are not reflected in the local file and a later deploy will report a conflict. Source: https://docs.databricks.com/aws/en/dev-tools/bundles/resources#dashboards
+
+Both the notebooks and the dashboard source live in the Git folder, so ordinary Git commit/push/pull syncs code and dashboard *drafts* between local and workspace. Git does not track publishing, scheduling, or warehouse selection — manage those with the bundle or the UI. Switching branches in a Git folder can delete and recreate dashboards with new IDs, breaking published links. Source: https://docs.databricks.com/aws/en/dashboards/automate/git-support
+
 ## Possible next steps
 
 - Keep notes as files in the Volumes so scheduled runs pick up new entries without editing a notebook.

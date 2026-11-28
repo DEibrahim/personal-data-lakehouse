@@ -1,0 +1,231 @@
+{
+  "datasets": [
+    {
+      "displayName": "Weekly gym progress",
+      "name": "a1b2c3d4",
+      "query": "SELECT week_start, exercise, total_volume_kg, best_est_1rm, sets FROM workspace.gym.gold_weekly_progress"
+    },
+    {
+      "displayName": "Weekly study hours",
+      "name": "e5f6a7b8",
+      "query": "SELECT week_start, topic, hours, sessions FROM workspace.study.gold_weekly_hours"
+    },
+    {
+      "displayName": "Planned vs actual sets",
+      "name": "c9d0e1f2",
+      "query": "SELECT week_start, muscle_group, actual_sets, planned_sets_per_cycle, completion_pct FROM workspace.gym.gold_planned_vs_actual"
+    },
+    {
+      "displayName": "Courses",
+      "name": "b1c2d3e4",
+      "query": "SELECT course_order, course, start_date, end_date, planned_hours, hours_done, progress_pct, status FROM workspace.study.gold_courses"
+    }
+  ],
+  "pages": [
+    {
+      "displayName": "Overview",
+      "name": "1234abcd",
+      "layout": [
+        {
+          "position": { "height": 1, "width": 6, "x": 0, "y": 0 },
+          "widget": {
+            "name": "8a1b2c3d",
+            "textbox_spec": "# Personal Lakehouse - Gym & Study\n\nData refreshes whenever the `personal-lakehouse` job writes the gold tables."
+          }
+        },
+        {
+          "position": { "height": 2, "width": 2, "x": 0, "y": 1 },
+          "widget": {
+            "name": "7b2c3d4e",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a1b2c3d4",
+                  "disaggregated": false,
+                  "fields": [
+                    { "expression": "SUM(`total_volume_kg`)", "name": "total_volume_kg" }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": { "displayName": "Total volume (kg)", "fieldName": "total_volume_kg" }
+              },
+              "frame": { "showTitle": true, "title": "Total training volume" },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": { "height": 2, "width": 2, "x": 2, "y": 1 },
+          "widget": {
+            "name": "6c3d4e5f",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e5f6a7b8",
+                  "disaggregated": false,
+                  "fields": [
+                    { "expression": "SUM(`hours`)", "name": "hours" }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": { "displayName": "Study hours", "fieldName": "hours" }
+              },
+              "frame": { "showTitle": true, "title": "Total study hours" },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": { "height": 2, "width": 2, "x": 4, "y": 1 },
+          "widget": {
+            "name": "5d4e5f60",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b1c2d3e4",
+                  "disaggregated": false,
+                  "fields": [
+                    { "expression": "COUNT(`*`)", "name": "courses" }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": { "displayName": "Courses", "fieldName": "courses" }
+              },
+              "frame": { "showTitle": true, "title": "Tracked courses" },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": { "height": 5, "width": 3, "x": 0, "y": 3 },
+          "widget": {
+            "name": "4e5f6071",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a1b2c3d4",
+                  "disaggregated": false,
+                  "fields": [
+                    { "expression": "`week_start`", "name": "week_start" },
+                    { "expression": "SUM(`total_volume_kg`)", "name": "total_volume_kg" }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "x": {
+                  "axis": { "title": "Week" },
+                  "displayName": "Week",
+                  "fieldName": "week_start",
+                  "scale": { "type": "temporal" }
+                },
+                "y": {
+                  "axis": { "title": "Volume (kg)" },
+                  "displayName": "Volume (kg)",
+                  "fieldName": "total_volume_kg",
+                  "scale": { "type": "quantitative" }
+                }
+              },
+              "frame": { "showTitle": true, "title": "Weekly training volume" },
+              "version": 3,
+              "widgetType": "bar"
+            }
+          }
+        },
+        {
+          "position": { "height": 5, "width": 3, "x": 3, "y": 3 },
+          "widget": {
+            "name": "3f607182",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e5f6a7b8",
+                  "disaggregated": false,
+                  "fields": [
+                    { "expression": "`week_start`", "name": "week_start" },
+                    { "expression": "SUM(`hours`)", "name": "hours" }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "x": {
+                  "axis": { "title": "Week" },
+                  "displayName": "Week",
+                  "fieldName": "week_start",
+                  "scale": { "type": "temporal" }
+                },
+                "y": {
+                  "axis": { "title": "Hours" },
+                  "displayName": "Hours",
+                  "fieldName": "hours",
+                  "scale": { "type": "quantitative" }
+                }
+              },
+              "frame": { "showTitle": true, "title": "Weekly study hours" },
+              "version": 3,
+              "widgetType": "bar"
+            }
+          }
+        },
+        {
+          "position": { "height": 5, "width": 3, "x": 0, "y": 8 },
+          "widget": {
+            "name": "60718293",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c9d0e1f2",
+                  "disaggregated": false,
+                  "fields": [
+                    { "expression": "`muscle_group`", "name": "muscle_group" },
+                    { "expression": "SUM(`actual_sets`)", "name": "actual_sets" }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "x": {
+                  "axis": { "title": "Muscle group" },
+                  "displayName": "Muscle group",
+                  "fieldName": "muscle_group",
+                  "scale": { "type": "categorical" }
+                },
+                "y": {
+                  "axis": { "title": "Sets" },
+                  "displayName": "Sets",
+                  "fieldName": "actual_sets",
+                  "scale": { "type": "quantitative" }
+                }
+              },
+              "frame": { "showTitle": true, "title": "Actual sets by muscle group" },
+              "version": 3,
+              "widgetType": "bar"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
